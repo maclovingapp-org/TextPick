@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- A new app icon: a page of text being scanned inside capture corners.
+- The About window now names the company behind Macloving and its address.
+
 ## 1.1.0
 
 - A new look that matches macOS: a cleaner window with the actions at the top, and the captured image in a side panel.
