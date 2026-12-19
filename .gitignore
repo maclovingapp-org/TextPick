@@ -1,0 +1,24 @@
+
+# Build output, local and secret files
+.DS_Store
+build/
+DerivedData/
+.build/
+.swiftpm/
+dist/
+.helper-cache/
+.build-staging/
+.build-tmp/
+xcuserdata/
+*.xcuserstate
+node_modules/
+*.dmg
+*.pkg
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+*.provisionprofile
+graphify-out/
