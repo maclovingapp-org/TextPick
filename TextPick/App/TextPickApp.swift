@@ -20,7 +20,7 @@ struct TextPickApp: App {
             MaclovingCommands(macloving: macloving)
         }
 
-        MenuBarExtra(isInserted: $showsMenuBarExtra) {
+        MenuBarExtra(isInserted: AppDelegate.isHostingTests ? .constant(false) : $showsMenuBarExtra) {
             MenuBarMenu(model: appDelegate.model)
         } label: {
             Image(systemName: "text.viewfinder")

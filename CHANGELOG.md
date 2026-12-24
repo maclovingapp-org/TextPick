@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- Pressing the shortcut again during a capture no longer leaves TextPick stuck.
+- Reading the background colour of a capture is safer and can't crash.
+
 ## 1.1.1
 
 - A new app icon: a page of text being scanned inside capture corners.

@@ -31,6 +31,8 @@ final class SelectionOverlayController {
     /// visible (and excluded from capture) until the caller calls `dismiss()`.
     func selectRegion() async -> Outcome {
         guard continuation == nil else { return .cancelled }
+        // The overlay of a capture that this one replaces can still be up.
+        dismiss()
         return await withCheckedContinuation { continuation in
             self.continuation = continuation
             present()

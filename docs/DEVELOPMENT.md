@@ -16,7 +16,7 @@ The app is built to `build/DerivedData/Build/Products/Release/TextPick.app`; `--
 macOS asks for **Screen Recording** permission (System Settings › Privacy & Security ›
 Screen & System Audio Recording). Turn on TextPick; if macOS asks, choose Quit & Reopen.
 
-Builds are signed with your own team (automatic signing), so the permission survives rebuilds.
+Builds are signed with your team (automatic signing), so the permission survives rebuilds.
 Debug builds use a separate bundle identifier (`com.macloving.textpick.debug`) and need their own
 permission.
 

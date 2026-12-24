@@ -8,14 +8,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var activationObserver: NSObjectProtocol?
 
     /// Unit tests load the app as a host; they must not register shortcuts or open windows.
-    private var isHostingTests: Bool {
+    static var isHostingTests: Bool {
         ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
             || ProcessInfo.processInfo.environment["XCTestBundlePath"] != nil
             || NSClassFromString("XCTestCase") != nil
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        guard !isHostingTests else { return }
+        guard !Self.isHostingTests else { return }
 
         let controller = MainWindowController(model: model)
         windowController = controller

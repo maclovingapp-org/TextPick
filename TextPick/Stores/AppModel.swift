@@ -167,13 +167,16 @@ final class AppModel {
         do {
             image = try await captureService.capture(region)
         } catch {
-            overlay.dismiss()
+            // A newer capture may have its own overlay up by now; that one must stay, or its
+            // selection could never finish and no further capture could start.
             guard flow.apply(.failed, generation: generation) else { return }
+            overlay.dismiss()
             present(error as? CaptureError ?? .captureFailed(error.localizedDescription))
             return
         }
+        guard flow.apply(.imageCaptured, generation: generation) else { return }
         overlay.dismiss()
-        guard !Task.isCancelled, flow.apply(.imageCaptured, generation: generation) else { return }
+        guard !Task.isCancelled else { return }
         await recognize(image, generation: generation)
     }
 

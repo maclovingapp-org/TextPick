@@ -110,12 +110,16 @@ enum ImagePreparation {
         let samples = corners.compactMap { x, y -> [UInt8]? in
             guard let pixel = image.cropping(to: CGRect(x: x, y: y, width: 1, height: 1)) else { return nil }
             var rgba = [UInt8](repeating: 0, count: 4)
-            guard let context = CGContext(
-                data: &rgba, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
-                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            ) else { return nil }
-            context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-            return rgba
+            // The context writes to this memory until it's done drawing, so it has to stay valid.
+            let isDrawn = rgba.withUnsafeMutableBytes { bytes in
+                guard let context = CGContext(
+                    data: bytes.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                    space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+                ) else { return false }
+                context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+                return true
+            }
+            return isDrawn ? rgba : nil
         }
         guard !samples.isEmpty else { return nil }
         let best = samples.max { a, b in
